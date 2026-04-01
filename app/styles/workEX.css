@@ -1,0 +1,536 @@
+.page-workex * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* for hiding the tab*/
+.page-workex .tab-menu.is-hidden {
+  display: none !important;
+}
+
+.page-workex .tab-menu.open {
+  display: flex;
+}
+/*----------------*/
+
+.page-workex {
+  background-color: black;
+  color: white;
+  font-family: "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.page-workex a.back-button {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-workex .top-bar {
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.page-workex .top-bar span {
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.page-workex .main-content {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.page-workex .text-content {
+  flex: 1;
+  min-width: 300px;
+  max-width: 25%;
+}
+
+.page-workex .title {
+  text-transform: uppercase;
+
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.page-workex .subtitle {
+  font-size: 20px;
+  color: #aaa;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.page-workex .tags {
+  margin-bottom: 10%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 400px; /* adjust if needed */
+}
+
+.page-workex .tag {
+  font-family: "Roboto Mono", monospace;
+
+  text-transform: uppercase;
+  background: white;
+  color: black;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  flex: 1 1 calc(50% - 10px); /* 👈 2 per row with 10px gap */
+}
+/* tag active button */
+
+.page-workex .tag.active {
+  background: #ff4081 !important; /* subtle white glow */
+  border: 1px solid #ffffff55;
+  color: #fff;
+}
+
+/* Optional: Different background for dark tags */
+.page-workex .tag.dark {
+  background: #222;
+  color: white;
+}
+
+.page-workex .tag.dark {
+  background: #222;
+  color: white;
+}
+
+.page-workex .about {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.page-workex .description {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #aaa;
+  max-width: 400px;
+}
+
+.page-workex .image-section {
+  height: 81vh;
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-workex .main-image {
+  width: 100%;
+  border-radius: 25px;
+  object-fit: cover;
+  height: 81vh;
+}
+
+.page-workex button#main-git-button {
+  background: rgb(64, 230, 255);
+}
+@media (max-width: 768px) {
+  .page-workex .main-content {
+    flex-direction: column;
+  }
+}
+
+/* go back -----------------*/
+.page-workex .bracket-left {
+  font-size: 20px;
+  margin: 6px;
+}
+.page-workex .bracket-right {
+  font-size: 20px;
+  margin: 6px;
+}
+.page-workex .nav-right {
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  font-size: 24px;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #ccc;
+  font-family: "Roboto Mono", monospace;
+}
+.page-workex .nav-right:hover {
+  text-underline-position: under;
+}
+
+.page-workex .nav-right::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background-color: #ff4081;
+  transition: width 0.3s ease-in-out;
+}
+
+.page-workex .nav-right:hover::after {
+  width: 100%;
+}
+
+.page-workex .nav-left {
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  font-size: 24px;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #9d9c9c;
+  font-family: "Roboto Mono", monospace;
+}
+.page-workex .nav-left:hover {
+  text-underline-position: under;
+}
+
+.page-workex .nav-left::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background-color: #ff4081;
+  transition: width 0.3s ease-in-out;
+}
+
+.page-workex .nav-left:hover::after {
+  width: 100%;
+}
+.page-workex .bracket-container {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
+
+/*menu tab-------------------------*/
+.page-workex .tab-menu {
+  width: 28%;
+  position: fixed;
+  top: 75px;
+  right: 20px;
+  background: black;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 20;
+}
+.page-workex #menu-options:hover {
+  font-size: 24px !important;
+}
+.page-workex .tab-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.page-workex #menu-options {
+  font-size: 14px !important;
+  color: white;
+}
+.page-workex .tab-menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: "Roboto Mono", monospace;
+
+  padding: 5px 0;
+}
+
+.page-workex .tab-menu a:last-child {
+  border-bottom: none;
+}
+
+.page-workex .image-section {
+  position: relative;
+}
+
+.page-workex .tab-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  border-radius: 20px;
+}
+
+.page-workex .tab-overlay.active {
+  display: flex;
+}
+
+.page-workex .tab-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.page-workex .tab-options a {
+  color: white;
+  font-size: 49px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: opacity 0.3s;
+  text-transform: uppercase;
+}
+
+.page-workex .tab-options a:hover {
+  /* opacity: 0.7; */
+  color: #ff4081;
+}
+/* scroll in image----------------------------------------*/
+/* 👇 Add these to override current scroll-box */
+/* This makes sure only one image is visible at a time */
+.page-workex .scroll-box {
+  /* Adjust this height to match your image height */
+  height: 81vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory; /* Enable vertical snap */
+  border-radius: 20px;
+  position: relative;
+  scrollbar-width: none;
+}
+
+.page-workex .scroll-box::-webkit-scrollbar {
+  display: none;
+}
+
+.page-workex .scroll-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-workex .main-image {
+  height: 81vh; /* match scroll-box height */
+  width: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  transition: transform 0.3s;
+}
+
+/* .main-image:hover {
+  transform: scale(1.03);
+} */
+.page-workex .image-wrapper {
+  position: relative;
+  height: 81vh;
+  scroll-snap-align: start;
+}
+/*experince description card -----*/
+.page-workex .experience-cards {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  height: 58vh;
+  scrollbar-color: #ff4081 black;
+}
+
+.page-workex .card {
+  background: #111;
+  padding: 15px 20px;
+  border-radius: 10px;
+  color: white;
+  font-family: "Roboto Mono", monospace;
+  font-size: 13px;
+  border: 1px solid #444;
+  text-transform: uppercase;
+}
+/* Metric / tag pills */
+.page-workex .metric {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-left: 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  border: 1px solid rgba(124, 58, 237, 0.4); /* violet-ish */
+  background: rgba(124, 58, 237, 0.15);
+}
+
+/* Optional: make cards breathe a bit and read cleanly */
+.page-workex .experience-cards .card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.55); /* adjust to theme */
+  backdrop-filter: saturate(1.1) blur(2px);
+  line-height: 1.55;
+}
+.page-workex .experience-cards .card + .card {
+  margin-top: 10px;
+}
+.page-workex .experience-cards .card strong {
+  font-weight: 700;
+}
+.page-workex .more-cards {
+  margin-top: 8px;
+  font-family: "Roboto Mono", monospace;
+
+  text-transform: uppercase;
+}
+.page-workex .more-cards > summary {
+  cursor: pointer;
+  color: #c7d2fe; /* tweak to your theme */
+  font-weight: 600;
+  list-style: none;
+  margin: 6px 0 8px;
+}
+.page-workex .more-cards > summary::-webkit-details-marker {
+  display: none;
+}
+/* new code for hiding menu */
+.page-workex #tabMenu[hidden], .page-workex #skillsOverlay[hidden] {
+  display: none;
+}
+.page-workex button#tabsToggle {
+  background: none;
+  border: none;
+}
+.page-workex #tabMenu[hidden], .page-workex #skillsOverlay[hidden] {
+  display: none;
+}
+/* Ensure overlay can sit on top of the image and receive clicks */
+.page-workex .image-section {
+  position: relative;
+}
+
+/* Start hidden via [hidden] attribute */
+.page-workex #skillsOverlay[hidden] {
+  display: none;
+}
+
+/* Base overlay box — hidden/unclickable until .open */
+.page-workex #skillsOverlay {
+  position: absolute;
+  inset: 0; /* fill the image-section */
+  display: flex; /* paired with [hidden] to control initial state */
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20; /* higher than image, tabMenu, etc. */
+  transition: opacity 200ms ease;
+}
+
+/* Visible state */
+.page-workex #skillsOverlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tab menu visibility helpers */
+.page-workex #tabMenu[hidden] {
+  display: none;
+}
+/* Make links and the Skill Sets button look identical in the tab menu */
+.page-workex .tab-menu .nav-right {
+  display: block;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  padding: 0; /* match your link padding if you use it elsewhere */
+}
+.page-workex button#skillsToggle {
+  background: none;
+  border: none;
+}
+.page-workex #tabMenu[hidden], .page-workex [id^="skillsOverlay"][hidden], .page-workex [id^="skillsetsOverlay"][hidden] {
+  display: none;
+}
+.page-workex #tabMenu.open {
+  opacity: 0.9;
+}
+
+/* overlays commonly use opacity/pointer-events for smooth show/hide */
+.page-workex footer {
+  display: flex;
+  justify-content: center;
+  font-family: "Roboto Mono", monospace;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  padding: 45px 0;
+}
+
+/* media queries for mac */
+
+@media screen and (max-width: 1500px) {
+  .page-workex footer {
+    padding: 9px 0;
+  }
+  .page-workex .experience-cards .card strong {
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .page-workex .text-content {
+    flex: 1;
+    min-width: 300px;
+    max-width: 37%;
+  }
+  .page-workex .experience-cards {
+    padding-right: 8px !important;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .page-workex { overflow: auto; height: auto; }
+  .page-workex .main-content { flex-direction: column; padding: 10px; }
+  .page-workex .text-content { width: 100%; padding: 10px; }
+  .page-workex .image-section.scroll-box { width: 100%; height: 300px; margin-top: 20px; }
+  .page-workex .main-image { width: 100%; height: auto; border-radius: 10px; }
+  .page-workex .title { font-size: 28px; }
+  .page-workex .subtitle { font-size: 14px; }
+  .page-workex .tags { gap: 8px; flex-wrap: wrap; }
+  .page-workex .tag { font-size: 12px; padding: 5px 10px; }
+  .page-workex .top-bar { padding: 10px 15px; }
+  .page-workex .nav-left, .page-workex .nav-right { font-size: 16px; }
+  .page-workex .experience-cards { max-height: 300px; overflow-y: auto; }
+  .page-workex .experience-cards .card { padding: 10px; font-size: 13px; }
+  .page-workex .tab-menu { width: 80vw; right: 0; }
+  .page-workex .tab-menu.open { transform: translateX(0); }
+  .page-workex footer { position: relative; padding: 15px 0; }
+}
+@media (max-width: 480px) {
+  .page-workex .title { font-size: 22px; }
+  .page-workex .tag { font-size: 11px; padding: 4px 8px; }
+}
